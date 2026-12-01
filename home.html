@@ -1,0 +1,25 @@
+{% extends "events/base.html" %}
+{% block title %}Events | EventHub{% endblock %}
+{% block content %}
+<section class="hero"><h1>Discover Events</h1><p>Browse events and register for the ones you love.</p></section>
+<div class="grid">
+{% for event in events %}
+  <article class="card">
+    <h2>{{ event.title }}</h2>
+    <p>{{ event.description|truncatewords:28 }}</p>
+    <p><strong>📍</strong> {{ event.location }}</p>
+    <p><strong>🗓</strong> {{ event.event_date|date:"D, d M Y · h:i A" }}</p>
+    <p><strong>Seats:</strong> {{ event.seats_remaining }} / {{ event.capacity }} available</p>
+    {% if event.seats_remaining > 0 %}
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'register-event' event.id %}">{% csrf_token %}<button>Register</button></form>
+      {% else %}
+        <a class="button" href="{% url 'login' %}?next=/">Login to register</a>
+      {% endif %}
+    {% else %}<span class="sold">Full</span>{% endif %}
+  </article>
+{% empty %}
+  <p>No events yet. An organizer can add events in the <a href="/admin/">admin panel</a>.</p>
+{% endfor %}
+</div>
+{% endblock %}

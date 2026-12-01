@@ -1,0 +1,18 @@
+{% extends "events/base.html" %}
+{% block title %}My Registrations | EventHub{% endblock %}
+{% block content %}
+<h1>My registrations</h1>
+<div class="grid">
+{% for registration in registrations %}
+  <article class="card">
+    <h2>{{ registration.event.title }}</h2>
+    <p>{{ registration.event.location }}</p>
+    <p>{{ registration.event.event_date|date:"D, d M Y · h:i A" }}</p>
+    <p>Status: <strong class="{{ registration.status }}">{{ registration.get_status_display }}</strong></p>
+    {% if registration.status == "active" %}
+      <form method="post" action="{% url 'cancel-registration' registration.id %}">{% csrf_token %}<button class="danger">Cancel registration</button></form>
+    {% endif %}
+  </article>
+{% empty %}<p>You have no registrations yet. <a href="/">Browse events</a>.</p>{% endfor %}
+</div>
+{% endblock %}

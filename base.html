@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Event Registration{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">EventHub</a>
+  <nav>
+    {% if user.is_authenticated %}
+      <span>Hi, {{ user.username }}</span>
+      <a href="{% url 'my-registrations' %}">My registrations</a>
+      <form class="inline" action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="linkbtn">Logout</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'signup' %}">Sign up</a>
+    {% endif %}
+    <a href="/admin/">Admin</a>
+  </nav>
+</header>
+<main class="wrap">
+  {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>EventHub · Django Event Registration Demo</footer>
+</body>
+</html>

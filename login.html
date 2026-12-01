@@ -1,0 +1,10 @@
+{% extends "events/base.html" %}
+{% block title %}Login | EventHub{% endblock %}
+{% block content %}
+<section class="formcard"><h1>Login</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit">Login</button>
+</form><p>New user? <a href="{% url 'signup' %}">Create an account</a>.</p></section>
+{% endblock %}
